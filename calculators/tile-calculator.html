@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tile Calculator | SkyBuild Tools</title>
+    <meta name="description" content="Calculate how many tiles you need, including a customizable waste allowance.">
+    <meta name="theme-color" content="#139cf4">
+    <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body data-calc="tile">
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="../index.html">
+                <img src="../assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+    <main>
+        <section class="pagehero">
+            <div class="container">
+                <div class="crumb"><a href="../index.html">Home</a> / Calculators / Tile Calculator</div><span
+                    class="kicker">Home project calculator</span>
+                <h1>Tile Calculator</h1>
+                <p>Calculate how many tiles you need, including a customizable waste allowance.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <div class="container layout">
+            <div>
+                <div class="card">
+                    <div class="calc-head"><span class="icon">▦</span>
+                        <div>
+                            <h2>Tile Calculator</h2><span>Enter your project measurements below.</span>
+                        </div>
+                    </div>
+                    <div class="form">
+                        <div class="field"><label for="length">Floor length (ft)</label><input id="length" type="number"
+                                step="any" placeholder="12"></div>
+                        <div class="field"><label for="width">Floor width (ft)</label><input id="width" type="number"
+                                step="any" placeholder="10"></div>
+                        <div class="field"><label for="tileL">Tile length (in)</label><input id="tileL" type="number"
+                                step="any" placeholder="24" value="24" data-default="24"></div>
+                        <div class="field"><label for="tileW">Tile width (in)</label><input id="tileW" type="number"
+                                step="any" placeholder="12" value="12" data-default="12"></div>
+                        <div class="field"><label for="waste">Waste allowance (%)</label><input id="waste" type="number"
+                                step="any" placeholder="10" value="10" data-default="10"></div>
+                        <div class="buttons"><button class="btn primary" id="calculate">Calculate
+                                estimate</button><button class="btn secondary" id="reset">Reset</button></div>
+                    </div>
+                    <div class="result" id="result"><small>Your estimate</small><strong>Enter your measurements</strong>
+                        <p>Your estimate will appear here.</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="card"><span class="kicker">How it works</span>
+                        <h2>How this estimate is calculated</h2>
+                        <p>The calculator finds floor area, converts your tile dimensions into square feet, and adds
+                            your chosen waste percentage before rounding up to whole tiles.</p>
+                        <p>Floor area comes first. For a rectangular room, the calculator multiplies length by width;
+                            where the tool supports it, you can enter multiple sections separately and add them
+                            together, which is useful for L-shaped rooms, closets, and adjoining spaces. Tile
+                            dimensions are then converted into square feet so that the material and the floor are
+                            expressed in the same unit. A 12-inch by 12-inch tile is exactly one square foot, but
+                            nominal sizes don't always match actual sizes, and larger formats are best entered in
+                            inches to avoid rounding drift. Dividing the floor area by the area of a single tile
+                            gives the number of tiles needed before waste, and the calculator then applies your
+                            waste percentage and rounds up to a whole number of tiles or boxes.</p>
+                        <p>Rounding up matters because tiles are sold in whole units, and a fractional result is not
+                            something you can order. The rounding step happens at the end, after waste is applied,
+                            so that the waste allowance isn't lost to rounding in the middle of the calculation.
+                            If your supplier sells by the box rather than the piece, take the tile count the
+                            calculator returns and divide by the number of tiles per box, then round up again to
+                            the nearest box. Grout and adhesive are separate calculations, since their coverage is
+                            driven by tile size, joint width, and substrate rather than floor area alone.</p>
+                        <p>It's also worth noting what the estimate does not account for. It assumes a regular
+                            layout and a straightforward room shape; it doesn't model the specific cut plan for an
+                            unusual space or a complex pattern, and it doesn't know whether your chosen tiles vary
+                            in shade between boxes. Treat the result as the quantity you need to buy, with the
+                            waste allowance already built in, and treat your layout plan as the thing that
+                            confirms whether that allowance is generous enough.</p>
+                    </div></br>
+                    <div class="card">
+                        <h2>Planning tips</h2>
+                        <p>Ten percent extra is a common starting point for a straight layout. Diagonal patterns, many
+                            cuts, fragile tile, and pattern matching may need more.</p>
+                        <p>The waste percentage should track the difficulty of the job. A simple grid layout in a
+                            rectangular room with few obstructions usually needs around 10%, because most cuts
+                            happen along the perimeter and the offcuts are predictable. Diagonal layouts and
+                            herringbone patterns turn every edge into an angled cut, often producing offcuts that
+                            can't be reused, so 15% or more is prudent. Rooms with alcoves, angled walls, or
+                            multiple penetrations force cuts in the middle of the field and raise the practical
+                            waste further. Fragile materials — large-format porcelain, natural stone, and some
+                            glass mosaics — can crack during handling or cutting, and pattern-matching tile where
+                            veining or print must align consumes extra pieces. When several of these factors
+                            combine, lean toward the higher allowance rather than the lower one.</p>
+                        <p>Buy all the tile for a project in a single order where possible. Shade and caliber codes
+                            can vary between production runs, and a second purchase weeks later may not match the
+                            first. Keep the leftover pieces from the same batch as a reserve for future repairs,
+                            stored flat and labeled with the room and purchase date. Before ordering, check the
+                            coverage printed on the packaging, confirm the actual dimensions of the tile you're
+                            buying, and verify any requirements that apply to your project locally. If the
+                            calculator's result and the product information disagree, trust the product
+                            information and your supplier.</p>
+                        <div class="notice">SkyBuild Tools provides planning estimates only. Verify quantities, product
+                            specifications, local codes, and structural requirements before purchasing or construction.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="sidebar">
+                <h3>More calculators</h3>
+                <div class="side-list"><a href="paint-calculator.html">Paint Calculator</a><a
+                        href="concrete-calculator.html">Concrete Calculator</a><a
+                        href="flooring-calculator.html">Flooring Calculator</a><a href="drywall-calculator.html">Drywall
+                        Calculator</a><a href="gravel-calculator.html">Gravel Calculator</a><a
+                        href="mulch-calculator.html">Mulch Calculator</a><a href="fence-calculator.html">Fence
+                        Calculator</a><a href="roofing-calculator.html">Roofing Calculator</a><a
+                        href="deck-calculator.html">Decking Calculator</a><a
+                        href="insulation-calculator.html">Insulation Calculator</a><a
+                        href="electricity-calculator.html">Electricity Cost Calculator</a></div>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="../index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="../calculators/paint-calculator.html">Paint</a><a
+                        href="../calculators/tile-calculator.html">Tile</a><a
+                        href="../calculators/concrete-calculator.html">Concrete</a><a
+                        href="../calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a
+                        href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="../index.html#guides">Project guides</a><a
+                        href="../sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="../assets/app.js"></script>
+</body>
+
+</html>

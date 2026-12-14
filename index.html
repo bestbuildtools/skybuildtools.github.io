@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Free Home Improvement Calculators | SkyBuild Tools</title>
+
+    <meta name="description"
+        content="Free home improvement calculators for paint, tile, concrete, flooring, roofing, gravel, mulch, fencing and more.">
+
+    <meta name="theme-color" content="#139cf4">
+
+    <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="assets/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SkyBuild Tools",
+        "description": "Free home improvement calculators and project guides."
+    }
+    </script>
+</head>
+
+
+<body>
+
+
+
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="index.html">
+                <img src="assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="index.html#calculators">Calculators</a>
+                <a href="index.html#guides">Guides</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+
+
+
+    <main>
+
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Free home project calculators</span>
+                    <h1>Plan smarter. <span class="gradient">Measure once.</span></h1>
+                    <p>Fast, clean calculators for paint, tile, concrete, flooring, roofing, landscaping and more. Built
+                        for homeowners, DIY projects, and quick material estimates.</p>
+                    <div class="actions">
+                        <a class="btn primary" href="#calculators">Browse calculators</a>
+                        <a class="btn secondary" href="#why">How it works</a>
+                    </div>
+                    <div class="proof">
+                        <span>No sign-up</span>
+                        <span>Instant results</span>
+                        <span>Mobile friendly</span>
+                    </div>
+                </div>
+
+                <div class="mock"
+                    style="width:100%; max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:center;">
+                    <img src="assets/toolbox.png" alt="Toolbox with home improvement tools"
+                        style="display:block; width:100%; height:auto; max-width:100%; object-fit:contain;">
+                </div>
+            </div>
+        </section>
+
+        <style>
+            @media (max-width: 768px) {
+                .hero .mock {
+                    display: none !important;
+                }
+            }
+        </style>
+
+
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <section class="section" id="calculators">
+            <div class="container">
+                <div class="section-head">
+                    <div><span class="kicker">Calculator library</span>
+                        <h2>Useful tools for real projects</h2></br>
+                        <p>Each calculator focuses on one practical job, with adjustable assumptions and a clear
+                            explanation
+                            of the math.</p>
+                    </div>
+
+                </div>
+                <div class="grid tools"><a class="tool" href="calculators/paint-calculator.html"><span
+                            class="icon">🎨</span>
+                        <h3>Paint Calculator</h3>
+                        <p>Estimate gallons of paint using room dimensions, openings, coverage, and number of coats.</p>
+                        <span class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/tile-calculator.html"><span class="icon">▦</span>
+                        <h3>Tile Calculator</h3>
+                        <p>Calculate how many tiles you need, including a customizable waste allowance.</p><span
+                            class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/concrete-calculator.html"><span class="icon">◫</span>
+                        <h3>Concrete Calculator</h3>
+                        <p>Estimate cubic yards of concrete for slabs, patios, footings, and other projects.</p><span
+                            class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/flooring-calculator.html"><span class="icon">▤</span>
+                        <h3>Flooring Calculator</h3>
+                        <p>Estimate flooring area and the number of boxes to buy, including waste.</p><span
+                            class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/drywall-calculator.html"><span class="icon">▥</span>
+                        <h3>Drywall Calculator</h3>
+                        <p>Estimate drywall sheets required for the walls of a rectangular room.</p><span
+                            class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/gravel-calculator.html"><span class="icon">◆</span>
+                        <h3>Gravel Calculator</h3>
+                        <p>Estimate cubic yards and tons of gravel for driveways, paths, and landscaping.</p><span
+                            class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/mulch-calculator.html"><span class="icon">♣</span>
+                        <h3>Mulch Calculator</h3>
+                        <p>Estimate cubic yards of mulch from area and desired depth.</p><span class="go">Open
+                            calculator →</span>
+                    </a><a class="tool" href="calculators/fence-calculator.html"><span class="icon">▥</span>
+                        <h3>Fence Calculator</h3>
+                        <p>Estimate fence panels and posts from the total run length.</p><span class="go">Open
+                            calculator →</span>
+                    </a><a class="tool" href="calculators/roofing-calculator.html"><span class="icon">⌂</span>
+                        <h3>Roofing Calculator</h3>
+                        <p>Estimate roof surface area and roofing squares from footprint and pitch.</p><span
+                            class="go">Open calculator →</span>
+                    </a><a class="tool" href="calculators/deck-calculator.html"><span class="icon">▰</span>
+                        <h3>Decking Calculator</h3>
+                        <p>Estimate linear feet of decking boards for a rectangular deck.</p><span class="go">Open
+                            calculator →</span>
+                    </a><a class="tool" href="calculators/insulation-calculator.html"><span class="icon">▧</span>
+                        <h3>Insulation Calculator</h3>
+                        <p>Estimate insulation coverage and number of bags for walls.</p><span class="go">Open
+                            calculator →</span>
+                    </a><a class="tool" href="calculators/electricity-calculator.html"><span class="icon">⚡</span>
+                        <h3>Electricity Cost Calculator</h3>
+                        <p>Estimate monthly electricity cost from wattage, usage, and energy rate.</p><span
+                            class="go">Open calculator →</span>
+                    </a></div>
+            </div>
+        </section>
+        <section class="section band" id="why">
+            <div class="container">
+                <div class="section-head">
+                    <div><span class="eyebrow">Why SkyBuild</span>
+                        <h2>Simple enough for a quick check. Useful enough to plan with.</h2></br>
+                        <p>Good calculators should make their assumptions visible instead of hiding the math.</p>
+                    </div>
+
+                </div>
+                <div class="grid features">
+                    <div class="feature">
+                        <h3>Clear formulas ✓</h3>
+                        <p>Every tool explains what it calculates, the units it uses, and where results can vary.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Practical defaults ✓</h3>
+                        <p>Waste allowances, coverage rates, and common material sizes can be adjusted to your project.
+                        </p>
+                    </div>
+                    <div class="feature">
+                        <h3>Fast on any device ✓</h3>
+                        <p>No framework, account, or heavy app download. Just lightweight responsive HTML, CSS, and
+                            JavaScript.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="guides">
+            <div class="container">
+                <div class="section-head">
+                    <div><span class="kicker">Project guides</span>
+                        <h2>Helpful reading before you buy</h2></br>
+                        <p>Short, practical explanations that support the calculators and answer common planning
+                            questions.
+                        </p>
+                    </div>
+
+                </div>
+                <div class="grid guides"><a class="article-card" href="guides/paint-coverage-guide.html"><span
+                            class="kicker">Paint</span>
+                        <h3>How much paint do you actually need?</h3>
+                        <p>Coverage rates, coats, openings, and when to add extra.</p><span class="go">Read guide
+                            →</span>
+                    </a><a class="article-card" href="guides/tile-waste-guide.html"><span class="kicker">Tile</span>
+                        <h3>Choosing the right tile waste percentage</h3>
+                        <p>Why straight and complex layouts need different allowances.</p><span class="go">Read guide
+                            →</span>
+                    </a><a class="article-card" href="guides/concrete-ordering-guide.html"><span
+                            class="kicker">Concrete</span>
+                        <h3>How to estimate concrete without under-ordering</h3>
+                        <p>A simple method to convert measurements into cubic yards.</p><span class="go">Read guide
+                            →</span>
+                    </a></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="calculators/paint-calculator.html">Paint</a><a
+                        href="calculators/tile-calculator.html">Tile</a><a
+                        href="calculators/concrete-calculator.html">Concrete</a><a
+                        href="calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a
+                        href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="index.html#guides">Project guides</a><a href="sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="assets/app.js"></script>
+</body>
+
+</html>

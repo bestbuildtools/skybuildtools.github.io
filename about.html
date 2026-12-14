@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About | SkyBuild Tools</title>
+    <meta name="description" content="Practical tools for everyday projects.">
+    <meta name="theme-color" content="#139cf4">
+        <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body>
+
+
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="index.html">
+                <img src="assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="index.html#calculators">Calculators</a>
+                <a href="index.html#guides">Guides</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+
+
+
+    <main>
+        <section class="pagehero">
+            <div class="container legal"><span class="kicker">About</span>
+                <h1>Practical tools for everyday projects.</h1>
+            </div>
+        </section>
+        <section class="section" style="padding-top:20px">
+            <div class="container legal">
+                <div class="card legal">
+                    <h2>What we do</h2>
+                    <p>SkyBuild Tools publishes simple calculators and supporting guides for paint, tile, concrete,
+                        flooring, landscaping, roofing, energy use, and other home projects. Our goal is to take the
+                        guesswork out of the estimating stage so that homeowners, DIYers, and working contractors can
+                        spend less time wrestling with spreadsheets and more time getting the job done. Each tool is
+                        built around a single, focused question — how much paint do I need, how many tiles should I
+                        order, how many bags of concrete will fill this form — and answers it in plain language,
+                        without requiring an account, a subscription, or a degree in mathematics.</p>
+                    <p>We cover the projects people actually take on. That includes interior and exterior painting,
+                        tiling floors and walls, pouring footings and slabs, laying laminate and vinyl plank flooring,
+                        planning garden beds and mulch coverage, estimating roofing materials, and understanding how
+                        much energy common appliances and systems consume. Where a calculator alone isn't enough, we
+                        pair it with a short guide that explains the inputs, walks through a worked example, and flags
+                        the mistakes that most often lead to over- or under-ordering. The result is a library of tools
+                        that is broad enough to be useful but shallow enough to stay approachable — you don't need to
+                        read a manual before you can trust the number on the screen.</p>
+                    <p>Everything on the site is designed to be quick to use and easy to revisit. Calculations run in
+                        your browser, results update as you change your inputs, and the assumptions behind each formula
+                        are stated openly rather than buried in fine print. We believe an estimate is only useful if you
+                        understand where it came from, so we show our work.</p>
+                    <h2>Our standard</h2>
+                    <p>We aim to make assumptions visible and formulas easy to understand. Every calculator is a
+                        planning aid, and users should verify product coverage, local building requirements, structural
+                        details, and supplier recommendations before purchase or construction. We would rather you
+                        treat our output as a well-reasoned starting point than as a final answer, because real
+                        projects involve variables no calculator can see: the porosity of a particular wall, the
+                        thickness of a specific mortar bed, the waste factor that comes from an awkward room layout, or
+                        the local code that requires a deeper footing than the generic formula assumes.</p>
+                    <p>To that end, we follow a few simple principles. First, we state our assumptions. If a paint
+                        calculator assumes two coats at a given coverage rate, we say so, and we let you adjust it.
+                        Second, we round sensibly and encourage you to round up. Materials are sold in whole units, and
+                        a small buffer is almost always cheaper than a second trip to the supplier. Third, we keep
+                        formulas transparent — most of what we publish can be reproduced with a pencil and a piece of
+                        paper, and we think that's a feature, not a limitation. Fourth, we separate planning from
+                        specification. Nothing on this site is engineering advice, architectural advice, or a
+                        substitute for a qualified professional's judgment on structural, electrical, or
+                        life-safety matters.</p>
+                    <p>We also recognize that standards vary by region and by product. Coverage rates printed on a can
+                        of paint, the nominal versus actual dimensions of lumber, the yield of a bag of concrete mix,
+                        and the required slope of a drainage bed all differ between manufacturers and jurisdictions.
+                        Our calculators use representative values drawn from common products and widely published
+                        guidance, but the label on the product you actually buy always wins. When the two disagree,
+                        trust the manufacturer, your supplier, and your local building department — in that order — and
+                        use our tool to sanity-check the result.</p>
+                    <h2>How to get the most from our tools</h2>
+                    <p>Start with accurate measurements. Most estimating errors trace back to a tape measure, not a
+                        formula, so measure twice and write the numbers down before you open a calculator. Note the
+                        units you're working in and stay consistent; mixing feet and inches is the single most common
+                        source of nonsense results. Add a waste allowance appropriate to the job — a simple rectangular
+                        room needs less than a diagonal tile layout or a roof with multiple valleys — and round up to
+                        the nearest package size. Finally, treat the number you get as a budget and a shopping list,
+                        not a guarantee, and keep your receipts in case you over-ordered.</p>
+                    <h2>Who we're for</h2>
+                    <p>Our audience is anyone planning a project and trying to answer the question "how much?" before
+                        they commit. That includes first-time homeowners staring down a weekend of painting, experienced
+                        DIYers who want a fast cross-check on their own math, and tradespeople who need a quick
+                        estimate on site. We don't assume prior knowledge, we don't gate anything behind a login, and
+                        we don't sell your measurements to anyone. The tools are free to use because the best way to
+                        earn trust is to be genuinely useful first.</p>
+                    <h2>Keeping things accurate</h2>
+                    <p>We review our calculators periodically and update them when products, standards, or common
+                        practice change. If you spot an error, a confusing input, or a formula that doesn't match what
+                        you see in the field, we want to hear about it — user feedback is how a planning tool stays
+                        honest. Corrections are made transparently, and significant changes are noted so that returning
+                        users know what moved. Accuracy, for us, is a process rather than a claim: measure, publish the
+                        assumptions, invite scrutiny, and revise.</p>
+                    <h2>Disclaimer</h2>
+                    <p>The calculators and guides on SkyBuild Tools are provided for general planning and educational
+                        purposes only. They do not constitute professional advice of any kind, including engineering,
+                        architectural, construction, electrical, or safety advice. Results are estimates based on
+                        stated assumptions and typical values, and actual requirements may vary with products,
+                        conditions, and local codes. Always consult the manufacturer's instructions, your supplier, and
+                        a qualified professional where appropriate, and comply with all applicable permits and
+                        regulations. You are responsible for verifying every figure before you buy materials or begin
+                        work. SkyBuild Tools assumes no liability for losses or damages arising from the use of this
+                        information.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="index.html">SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="calculators/paint-calculator.html">Paint</a><a
+                        href="calculators/tile-calculator.html">Tile</a><a
+                        href="calculators/concrete-calculator.html">Concrete</a><a
+                        href="calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a
+                        href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="index.html#guides">Project guides</a><a href="sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="assets/app.js"></script>
+</body>
+
+</html>

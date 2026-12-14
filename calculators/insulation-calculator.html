@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Insulation Calculator | SkyBuild Tools</title>
+    <meta name="description" content="Estimate insulation coverage and number of bags for walls.">
+    <meta name="theme-color" content="#139cf4">
+    <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body data-calc="insulation">
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="../index.html">
+                <img src="../assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+    <main>
+        <section class="pagehero">
+            <div class="container">
+                <div class="crumb"><a href="../index.html">Home</a> / Calculators / Insulation Calculator</div><span
+                    class="kicker">Home project calculator</span>
+                <h1>Insulation Calculator</h1>
+                <p>Estimate insulation coverage and number of bags for walls.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <div class="container layout">
+            <div>
+                <div class="card">
+                    <div class="calc-head"><span class="icon">▧</span>
+                        <div>
+                            <h2>Insulation Calculator</h2><span>Enter your project measurements below.</span>
+                        </div>
+                    </div>
+                    <div class="form">
+                        <div class="field"><label for="length">Room length (ft)</label><input id="length" type="number"
+                                step="any" placeholder="15"></div>
+                        <div class="field"><label for="width">Room width (ft)</label><input id="width" type="number"
+                                step="any" placeholder="12"></div>
+                        <div class="field"><label for="height">Wall height (ft)</label><input id="height" type="number"
+                                step="any" placeholder="8" value="8" data-default="8"></div>
+                        <div class="field"><label for="openings">Doors/windows area (sq ft)</label><input id="openings"
+                                type="number" step="any" placeholder="40" value="40" data-default="40"></div>
+                        <div class="field"><label for="bag">Coverage per bag (sq ft)</label><input id="bag"
+                                type="number" step="any" placeholder="40" value="40" data-default="40"></div>
+                        <div class="buttons"><button class="btn primary" id="calculate">Calculate
+                                estimate</button><button class="btn secondary" id="reset">Reset</button></div>
+                    </div>
+                    <div class="result" id="result"><small>Your estimate</small><strong>Enter your measurements</strong>
+                        <p>Your estimate will appear here.</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="card"><span class="kicker">How it works</span>
+                        <h2>How this estimate is calculated</h2>
+                        <p>The calculator estimates wall surface area, subtracts openings, then divides by the stated
+                            coverage per bag or package.</p>
+                        <p>Wall surface area is calculated from the dimensions you enter. For a simple rectangular
+                            space, the perimeter is multiplied by the wall height to get gross area; where the tool
+                            supports multiple walls or rooms, each is calculated separately and the results are
+                            added. Openings are deducted next, using either standard door and window sizes or the
+                            actual dimensions you measure, so that the remaining figure reflects the area that will
+                            actually be insulated or covered. The adjusted area is then divided by the coverage
+                            stated on the product — a bag or package of loose-fill insulation, for example, covers a
+                            certain area at a given installed thickness, and that coverage figure is what drives the
+                            final quantity. Because products are sold in whole bags, the result is rounded up.</p>
+                        <p>The coverage figure is where the estimate is most sensitive, and it's also where reading
+                            the label matters most. Loose-fill insulation coverage depends on the installed
+                            thickness and the settled density, and the bag will typically show a chart of coverage
+                            at several R-values rather than a single number. That's because the same bag can achieve
+                            different R-values depending on how thick the material is blown in. The calculator takes
+                            the coverage figure you enter at face value, so the R-value and installed thickness you
+                            intend to achieve should determine which coverage number you use. For batt insulation,
+                            the calculation is different: batts are sold in widths and R-values that correspond to
+                            stud spacing and cavity depth, and the quantity is driven by the number of cavities
+                            rather than by flat area alone. The tool's coverage-based approach suits products that
+                            are specified by area coverage, such as loose-fill and some rigid or spray products.</p>
+                        <p>What the estimate assumes is a straightforward wall assembly with uniform framing and a
+                            simple cavity geometry. It doesn't model the thermal bridging of studs, the effect of
+                            corners and headers, or the difference between nominal and actual framing dimensions.
+                            It also doesn't account for the depth of the cavity or whether the product is appropriate
+                            for the assembly — some insulation products are designed for specific cavity depths and
+                            must not be over- or under-filled. Those are design questions that belong with the
+                            product instructions and, where structural or code matters are involved, with a
+                            qualified professional.</p>
+                    </div></br>
+                    <div class="card">
+                        <h2>Planning tips</h2>
+                        <p>Choose insulation based on required R-value, climate zone, wall assembly, moisture control,
+                            and local code.</p>
+                        <p>R-value is the headline number, but it isn't the only one that matters. The required
+                            R-value depends on climate zone, which is set by local code, and on the part of the
+                            building being insulated — walls, ceilings, floors, and foundations often have different
+                            requirements. Climate zone also influences moisture behavior, which is why the wall
+                            assembly as a whole matters as much as the insulation product. Vapor barriers, air
+                            sealing, and the placement of the insulation within the assembly all affect
+                            performance, and getting the order of layers wrong can trap moisture where it shouldn't
+                            be. Air sealing in particular is often as important as the insulation itself, since
+                            gaps and penetrations can undermine an otherwise well-insulated wall.</p>
+                        <p>Wall assembly details shape the choice of product. Cavity depth determines what will fit;
+                            a 2x4 wall has less room than a 2x6 wall, and some products are designed for one and not
+                            the other. Framing spacing affects batt width, and irregularities in the framing can
+                            create gaps that reduce performance. Where continuous insulation is used on the exterior,
+                            the product and thickness are chosen for the assembly and the cladding that will follow.
+                            Moisture control is a design consideration that varies with climate: in cold climates,
+                            the vapor profile is arranged to keep moisture from condensing inside the wall, while in
+                            hot, humid climates the priorities can differ. Local code is the authority on all of
+                            these points, and a qualified professional can help interpret it for your specific
+                            building.</p>
+                        <p>Before ordering, confirm the coverage figure from the product you intend to buy, check the
+                            R-value requirement for your climate zone and assembly, and review the manufacturer's
+                            installation instructions for the depth and density that produce the stated performance.
+                            If you're using a product that's sold by area coverage, verify whether the coverage is
+                            stated for the installed thickness you need or for a different one. If the calculator's
+                            result and the product information disagree, trust the product information and your
+                            supplier.</p>
+                        <div class="notice">SkyBuild Tools provides planning estimates only. Verify quantities, product
+                            specifications, local codes, and structural requirements before purchasing or construction.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="sidebar">
+                <h3>More calculators</h3>
+                <div class="side-list"><a href="paint-calculator.html">Paint Calculator</a><a
+                        href="tile-calculator.html">Tile Calculator</a><a href="concrete-calculator.html">Concrete
+                        Calculator</a><a href="flooring-calculator.html">Flooring Calculator</a><a
+                        href="drywall-calculator.html">Drywall Calculator</a><a href="gravel-calculator.html">Gravel
+                        Calculator</a><a href="mulch-calculator.html">Mulch Calculator</a><a
+                        href="fence-calculator.html">Fence Calculator</a><a href="roofing-calculator.html">Roofing
+                        Calculator</a><a href="deck-calculator.html">Decking Calculator</a><a
+                        href="electricity-calculator.html">Electricity Cost Calculator</a></div>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="../index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="../calculators/paint-calculator.html">Paint</a><a
+                        href="../calculators/tile-calculator.html">Tile</a><a
+                        href="../calculators/concrete-calculator.html">Concrete</a><a
+                        href="../calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a
+                        href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="../index.html#guides">Project guides</a><a
+                        href="../sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="../assets/app.js"></script>
+</body>
+
+</html>

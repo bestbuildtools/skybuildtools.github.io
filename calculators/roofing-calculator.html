@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Roofing Calculator | SkyBuild Tools</title>
+    <meta name="description" content="Estimate roof surface area and roofing squares from footprint and pitch.">
+    <meta name="theme-color" content="#139cf4">
+    <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body data-calc="roofing">
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="../index.html">
+                <img src="../assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+    <main>
+        <section class="pagehero">
+            <div class="container">
+                <div class="crumb"><a href="../index.html">Home</a> / Calculators / Roofing Calculator</div><span
+                    class="kicker">Home project calculator</span>
+                <h1>Roofing Calculator</h1>
+                <p>Estimate roof surface area and roofing squares from footprint and pitch.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <div class="container layout">
+            <div>
+                <div class="card">
+                    <div class="calc-head"><span class="icon">⌂</span>
+                        <div>
+                            <h2>Roofing Calculator</h2><span>Enter your project measurements below.</span>
+                        </div>
+                    </div>
+                    <div class="form">
+                        <div class="field"><label for="length">Roof footprint length (ft)</label><input id="length"
+                                type="number" step="any" placeholder="40"></div>
+                        <div class="field"><label for="width">Roof footprint width (ft)</label><input id="width"
+                                type="number" step="any" placeholder="28"></div>
+                        <div class="field"><label for="pitch">Roof pitch (rise per 12)</label><input id="pitch"
+                                type="number" step="any" placeholder="6" value="6" data-default="6"></div>
+                        <div class="field"><label for="waste">Waste allowance (%)</label><input id="waste" type="number"
+                                step="any" placeholder="10" value="10" data-default="10"></div>
+                        <div class="buttons"><button class="btn primary" id="calculate">Calculate
+                                estimate</button><button class="btn secondary" id="reset">Reset</button></div>
+                    </div>
+                    <div class="result" id="result"><small>Your estimate</small><strong>Enter your measurements</strong>
+                        <p>Your estimate will appear here.</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="card"><span class="kicker">How it works</span>
+                        <h2>How this estimate is calculated</h2>
+                        <p>A roofing square is 100 square feet. This calculator applies a slope factor based on pitch to
+                            a simple rectangular footprint, then adds waste.</p>
+                        <p>The starting point is the footprint of the building — the area you'd see from above, before
+                            any roof geometry is applied. For a simple rectangular building, that's length times
+                            width. The slope factor accounts for the fact that a pitched roof has more surface area
+                            than its footprint: the steeper the pitch, the more material is needed to cover the same
+                            ground area. Each pitch corresponds to a multiplier, derived from the geometry of a right
+                            triangle, and the calculator applies that multiplier to the footprint to produce the
+                            actual roof surface area. That figure is then converted into squares by dividing by 100,
+                            since roofing materials are sold and quoted in squares. The waste allowance is applied
+                            last and the result is rounded up, because shingles and other roofing materials come in
+                            bundles sized to a fraction of a square and are ordered in whole units.</p>
+                        <p>The slope factor is the part most people underestimate. A low-slope roof is only slightly
+                            larger than its footprint, but a steep pitch can add a meaningful percentage to the
+                            total. The multiplier rises as pitch increases, and the difference between a 4/12 and a
+                            12/12 roof is substantial. Some roofing products also have minimum pitch requirements or
+                            installation differences that depend on slope, so the pitch input isn't just about area
+                            — it's also a check that the product you're considering is appropriate for the roof.
+                            Where the calculator supports it, entering the pitch directly rather than selecting a
+                            category produces a more precise slope factor.</p>
+                        <p>What the calculator assumes is a simple, rectangular footprint with a single roof plane or a
+                            straightforward gable. Real roofs rarely match that description. Hips, valleys, dormers,
+                            intersecting wings, and changes in pitch all add surface area that the slope factor alone
+                            doesn't capture, and they add waste as well because the cuts become more complex. The
+                            waste allowance absorbs some of this, but a roof with many features is better measured
+                            section by section, with each section calculated using the pitch that applies to it and
+                            the results added together. Where sections intersect, it's usually better to measure the
+                            full plane of each section and let the overlap fall into the waste allowance than to try
+                            to subtract the intersection precisely.</p>
+                    </div></br>
+                    <div class="card">
+                        <h2>Planning tips</h2>
+                        <p>Complex roofs with hips, valleys, dormers, or multiple sections should be measured section by
+                            section.</p>
+                        <p>Section-by-section measurement is the most reliable approach for any roof that isn't a
+                            simple rectangle. Divide the roof into planes and measure each one as a separate
+                            rectangle or triangle, using the actual dimensions along the slope rather than the
+                            footprint dimensions. A hip roof, for example, consists of two trapezoids and two
+                            triangles, and each has its own area. A gable roof is two rectangles. Dormers and
+                            cross-gables are separate planes attached to the main roof, and they add both surface
+                            area and cut complexity. Once each section is calculated, add the areas together and
+                            apply the waste allowance to the total, or apply an appropriate allowance to each section
+                            if the complexity varies. This approach also makes it easier to check the result: the
+                            sum of the sections should look reasonable against the building footprint and the pitch.</p>
+                        <p>Waste on a roof is driven by the same factors as on any other material, but with a few
+                            specific twists. Starter strip, ridge cap, and hip and ridge material are often
+                            calculated separately from the field shingles, and their quantities depend on the linear
+                            footage of eaves, ridges, and hips rather than on roof area. Underlayment is a separate
+                            calculation with its own coverage rate. Flashing, drip edge, and vents are also separate
+                            items. The waste allowance on the shingle field covers cuts at valleys and hips, damaged
+                            or imperfect pieces, and the general unpredictability of installation; roofs with many
+                            valleys and penetrations warrant more waste than a simple gable. It's also worth checking
+                            the bundle coverage printed on the product you're buying, since bundles vary and the
+                            number of bundles per square is not identical across all products or regions.</p>
+                        <p>Roofing is safety-critical work, and the material estimate is only part of the planning.
+                            Local codes often specify requirements for fastening, underlayment, ice and water
+                            protection, ventilation, and minimum pitch for specific products, and those requirements
+                            come from your jurisdiction rather than from a calculator. If you're unsure about any of
+                            these, consult a qualified roofing professional or your local building department before
+                            ordering. Verify the product information from your supplier, confirm the pitch and area
+                            you've measured, and check the requirements that apply to your project locally. If the
+                            calculator's result and the product information disagree, trust the product information
+                            and your supplier.</p>
+                        <div class="notice">SkyBuild Tools provides planning estimates only. Verify quantities, product
+                            specifications, local codes, and structural requirements before purchasing or construction.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="sidebar">
+                <h3>More calculators</h3>
+                <div class="side-list"><a href="paint-calculator.html">Paint Calculator</a><a
+                        href="tile-calculator.html">Tile Calculator</a><a href="concrete-calculator.html">Concrete
+                        Calculator</a><a href="flooring-calculator.html">Flooring Calculator</a><a
+                        href="drywall-calculator.html">Drywall Calculator</a><a href="gravel-calculator.html">Gravel
+                        Calculator</a><a href="mulch-calculator.html">Mulch Calculator</a><a
+                        href="fence-calculator.html">Fence Calculator</a><a href="deck-calculator.html">Decking
+                        Calculator</a><a href="insulation-calculator.html">Insulation Calculator</a><a
+                        href="electricity-calculator.html">Electricity Cost Calculator</a></div>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="../index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="../calculators/paint-calculator.html">Paint</a><a
+                        href="../calculators/tile-calculator.html">Tile</a><a
+                        href="../calculators/concrete-calculator.html">Concrete</a><a
+                        href="../calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a
+                        href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="../index.html#guides">Project guides</a><a
+                        href="../sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="../assets/app.js"></script>
+</body>
+
+</html>

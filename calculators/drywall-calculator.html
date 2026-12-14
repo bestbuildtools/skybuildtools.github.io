@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Drywall Calculator | SkyBuild Tools</title>
+    <meta name="description" content="Estimate drywall sheets required for the walls of a rectangular room.">
+    <meta name="theme-color" content="#139cf4">
+    <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body data-calc="drywall">
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="../index.html">
+                <img src="../assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+    <main>
+        <section class="pagehero">
+            <div class="container">
+                <div class="crumb"><a href="../index.html">Home</a> / Calculators / Drywall Calculator</div><span
+                    class="kicker">Home project calculator</span>
+                <h1>Drywall Calculator</h1>
+                <p>Estimate drywall sheets required for the walls of a rectangular room.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <div class="container layout">
+            <div>
+                <div class="card">
+                    <div class="calc-head"><span class="icon">▥</span>
+                        <div>
+                            <h2>Drywall Calculator</h2><span>Enter your project measurements below.</span>
+                        </div>
+                    </div>
+                    <div class="form">
+                        <div class="field"><label for="length">Room length (ft)</label><input id="length" type="number"
+                                step="any" placeholder="14"></div>
+                        <div class="field"><label for="width">Room width (ft)</label><input id="width" type="number"
+                                step="any" placeholder="12"></div>
+                        <div class="field"><label for="height">Wall height (ft)</label><input id="height" type="number"
+                                step="any" placeholder="8" value="8" data-default="8"></div>
+                        <div class="field"><label for="waste">Waste allowance (%)</label><input id="waste" type="number"
+                                step="any" placeholder="10" value="10" data-default="10"></div>
+                        <div class="field"><label for="sheetW">Sheet width (ft)</label><input id="sheetW" type="number"
+                                step="any" placeholder="4" value="4" data-default="4"></div>
+                        <div class="field"><label for="sheetH">Sheet height (ft)</label><input id="sheetH" type="number"
+                                step="any" placeholder="8" value="8" data-default="8"></div>
+                        <div class="buttons"><button class="btn primary" id="calculate">Calculate
+                                estimate</button><button class="btn secondary" id="reset">Reset</button></div>
+                    </div>
+                    <div class="result" id="result"><small>Your estimate</small><strong>Enter your measurements</strong>
+                        <p>Your estimate will appear here.</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="card"><span class="kicker">How it works</span>
+                        <h2>How this estimate is calculated</h2>
+                        <p>This calculator estimates wall surface from room perimeter and wall height, divides by sheet
+                            area, and adds a waste allowance. Ceilings are not included.</p>
+                        <p>The process begins with the perimeter of the room. If you enter a length and width, the
+                            calculator adds them together and doubles the result to get the total distance around
+                            the room, then multiplies by the wall height you provide to produce gross wall area.
+                            Openings such as doors and windows are deducted where the tool allows it, using either
+                            standard average sizes or the dimensions you measure. The remaining area is then divided
+                            by the area of a single sheet of drywall at the size you select — a standard sheet is
+                            typically 4 feet by 8 feet, or 32 square feet, though larger sheets are common — to give
+                            the number of sheets required. A waste allowance is added at the end, and the result is
+                            rounded up to whole sheets, since drywall is sold in full pieces.</p>
+                        <p>It's important to note what the estimate leaves out. Ceilings are not included, so if you're
+                            drywalling a ceiling as well, calculate that area separately using the room's length and
+                            width and add the two results together. The calculator also works in flat area, which is
+                            a simplification: the real material plan depends on how sheets are laid out on the
+                            wall. Sheet orientation alone can change the count, because a wall that's 8 feet 6
+                            inches high may need a horizontal layout with a narrow strip, while the same wall may be
+                            covered more efficiently with vertical sheets plus a cut piece. Openings that fall
+                            awkwardly near a sheet edge can force extra material regardless of their area. The
+                            waste allowance absorbs some of this, but a sheet count derived from flat area is a
+                            starting point for planning, not a cutting plan.</p>
+                        <p>The waste percentage itself should reflect the complexity of the room. A simple rectangular
+                            room with few openings and standard ceiling height usually needs around 10% extra. Rooms
+                            with many corners, soffits, bulkheads, or non-standard heights often warrant more,
+                            because each feature creates cuts and offcuts. If you're working around a staircase, a
+                            bay window, or an irregular ceiling line, a higher allowance is sensible. Rounding to
+                            whole sheets happens after waste is applied, so a small buffer isn't lost to rounding in
+                            the middle of the calculation.</p>
+                    </div></br>
+                    <div class="card">
+                        <h2>Planning tips</h2>
+                        <p>Sheet orientation, openings, stud spacing, fire ratings, and moisture requirements can change
+                            the real material plan.</p>
+                        <p>Orientation is the first thing to settle. Drywall sheets are strongest and finish best when
+                            hung horizontally, perpendicular to the framing, because the long edges land on studs
+                            and the seams are easier to tape and hide. Horizontal hanging usually means buying
+                            longer sheets to span the room where possible, which reduces the number of butt joints.
+                            Vertical hanging can work in some situations and can be easier for one person to
+                            handle, but it tends to produce more seams. Stud spacing affects the plan as well:
+                            standard framing is 16 inches on center, but 24-inch spacing is common in some
+                            construction, and wider spacing changes how sheets should be oriented and how many
+                            fasteners are needed.</p>
+                        <p>Openings are more than a deduction from area. The way a door or window falls relative to
+                            sheet edges determines whether the surrounding pieces can be cut from offcuts or require
+                            fresh sheets. It's often worth sketching the wall elevations and the sheet layout before
+                            ordering, especially for rooms with multiple openings. Fire ratings matter in certain
+                            locations — garages, ceilings under habitable spaces, and walls between units — where
+                            specific board types and thicknesses are required, and those requirements come from
+                            local code, not from a calculator. Moisture requirements are similarly location-specific:
+                            bathrooms, kitchens, and basements typically call for moisture-resistant board, and
+                            some applications call for cement board or other specialty products rather than standard
+                            drywall.</p>
+                        <p>Fasteners, joint compound, tape, corner bead, and primer are separate materials with their
+                            own coverage rules, and they're not included in the sheet count. Check the product
+                            information for the board you intend to buy, confirm the requirements that apply to your
+                            project locally, and verify sheet dimensions before ordering. If the calculator's
+                            result and the product information disagree, trust the product information and your
+                            supplier.</p>
+                        <div class="notice">SkyBuild Tools provides planning estimates only. Verify quantities, product
+                            specifications, local codes, and structural requirements before purchasing or construction.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="sidebar">
+                <h3>More calculators</h3>
+                <div class="side-list"><a href="paint-calculator.html">Paint Calculator</a><a
+                        href="tile-calculator.html">Tile Calculator</a><a href="concrete-calculator.html">Concrete
+                        Calculator</a><a href="flooring-calculator.html">Flooring Calculator</a><a
+                        href="gravel-calculator.html">Gravel Calculator</a><a href="mulch-calculator.html">Mulch
+                        Calculator</a><a href="fence-calculator.html">Fence Calculator</a><a
+                        href="roofing-calculator.html">Roofing Calculator</a><a href="deck-calculator.html">Decking
+                        Calculator</a><a href="insulation-calculator.html">Insulation Calculator</a><a
+                        href="electricity-calculator.html">Electricity Cost Calculator</a></div>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="../index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="../calculators/paint-calculator.html">Paint</a><a
+                        href="../calculators/tile-calculator.html">Tile</a><a
+                        href="../calculators/concrete-calculator.html">Concrete</a><a
+                        href="../calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a
+                        href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="../index.html#guides">Project guides</a><a
+                        href="../sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="../assets/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>How to Estimate Concrete Without Under-Ordering | SkyBuild Tools</title>
+    <meta name="description"
+        content="Concrete volume is simple in theory, but small measurement errors across a large slab can add up. Converting carefully and adding a modest allowance helps.">
+    <meta name="theme-color" content="#139cf4">
+        <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="../index.html">
+                <img src="../assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+    <main>
+        <section class="pagehero">
+            <div class="container legal">
+                <div class="crumb"><a href="../index.html">Home</a> / Guides</div><span class="kicker">Project
+                    guide</span>
+                <h1>How to Estimate Concrete Without Under-Ordering</h1>
+                <p>Concrete volume is simple in theory, but small measurement errors across a large slab can add up.
+                    Converting carefully and adding a modest allowance helps.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <section class="section" style="padding-top:20px">
+            <div class="container legal">
+                <div class="card legal">
+                    <h2>Convert thickness correctly</h2>
+                    <p>If slab thickness is in inches, divide it by 12 before multiplying by length and width in feet.
+                        That gives cubic feet. Divide by 27 for cubic yards.</p>
+                    <p>Most concrete estimating mistakes trace back to units, not formulas. Length and width are
+                        usually measured in feet, but slab thickness is almost always specified in inches. If you
+                        multiply inches directly by feet, you'll be off by a factor of twelve, and the result will
+                        look plausible enough to send you to the supplier with the wrong number. Convert first,
+                        then multiply. For example, a 10-foot by 12-foot slab at 4 inches thick becomes 0.333 feet
+                        thick, which gives 40 cubic feet, or about 1.48 cubic yards. The same slab at 6 inches thick
+                        becomes 0.5 feet, giving 60 cubic feet, or about 2.22 cubic yards. That difference between a
+                        4-inch and a 6-inch pour is a full third of a yard on a modest slab, and it adds up quickly
+                        on larger projects.</p>
+                    <p>If your measurements include inches for length or width as well, convert everything to a single
+                        unit before doing any multiplication. Feet are usually the easiest common unit for slab work,
+                        because the final division by 27 converts cubic feet to cubic yards, which is how ready-mix
+                        concrete is typically sold. If you're working in meters, the arithmetic is simpler still:
+                        cubic meters come directly from multiplying length, width, and thickness in meters, with no
+                        conversion factor needed. Whatever unit you choose, write it down next to each measurement
+                        and stay consistent through the whole calculation.</p>
+                    <p>Thickness itself is worth a second look before you commit. The thickness printed on a bag or
+                        assumed in a rule of thumb is a starting point, not a specification for your project. Slabs
+                        that carry vehicles, footings that support structures, and pours over uneven or poorly
+                        compacted subgrade often need more depth than a standard garden path or shed floor. If you're
+                        unsure what thickness your project requires, consult your local building department or a
+                        qualified professional rather than guessing. Pouring too thin is expensive to fix and easy
+                        to avoid.</p>
+                    <h2>Why add extra?</h2>
+                    <p>Excavations are rarely perfectly uniform. Spillage, form movement, and low spots can increase the
+                        actual volume used.</p>
+                    <p>Even a carefully prepared subgrade has variation. A form board that bows slightly under the
+                        weight of wet concrete, a corner where the soil gives way, a trench that was dug a little
+                        deeper than planned to reach firm ground — each of these quietly consumes material that your
+                        calculation didn't account for. Spillage happens too, especially when a chute or wheelbarrow
+                        is involved, and cleanup waste is real material that you paid for. For larger pours, the
+                        buffer also covers the possibility that the ready-mix truck delivers slightly less than
+                        ordered, which is uncommon but not unheard of.</p>
+                    <p>A common approach is to add a waste allowance of roughly 5 to 10 percent to your calculated
+                        volume, then round up to the nearest practical order increment. Small jobs and irregular
+                        shapes tend to deserve the higher end of that range; simple rectangular slabs on firm, level
+                        ground can sit closer to the lower end. It's also worth checking whether your supplier has a
+                        minimum order quantity or a short-load fee, since ordering slightly more is often cheaper
+                        than ordering too little and paying for a second delivery. Leftover concrete is not
+                        useless — small offcuts can go into stepping stones, post footings, or a future patch — but
+                        running short mid-pour is a genuine problem, because a cold joint between two batches
+                        weakens the slab.</p>
+                    <p>Finally, remember that the number you get is a planning estimate, not a guarantee. Verify the
+                        yield printed on your bag or the batch specifications from your supplier, confirm local
+                        requirements for your specific project, and treat the calculator as a well-reasoned starting
+                        point. If the result and the product label disagree, trust the product label and your
+                        supplier.</p>
+                    <p><a class="go" href="../calculators/concrete-calculator.html">Open the Concrete Calculator →</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="../index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="../calculators/paint-calculator.html">Paint</a><a
+                        href="../calculators/tile-calculator.html">Tile</a><a
+                        href="../calculators/concrete-calculator.html">Concrete</a><a
+                        href="../calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a
+                        href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="../index.html#guides">Project guides</a><a
+                        href="../sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="../assets/app.js"></script>
+</body>
+
+</html>

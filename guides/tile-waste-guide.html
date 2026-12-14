@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>How Much Extra Tile Should You Buy? | SkyBuild Tools</title>
+    <meta name="description"
+        content="A waste allowance covers cuts, breakage, defects, pattern matching, and future repairs. Ten percent is a common starting point, but some layouts need more.">
+    <meta name="theme-color" content="#139cf4">
+        <!-- Browser tab icon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23139cf4'/%3E%3Ctext x='50' y='76' font-size='85' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3E⌂%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../assets/style.css">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SkyBuild Tools","description":"Free home improvement calculators and project guides."}</script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="../index.html">
+                <img src="../assets/toolbox.png" alt="" width="32" style="vertical-align: middle;">
+                SkyBuild Tools
+            </a>
+
+            <nav class="links" id="mainNav">
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <!--<a class="mobile-explore" href="index.html#calculators">Explore tools →</a>-->
+            </nav>
+
+            <!--<a class="btn primary desktop-explore" href="index.html#calculators">
+            Explore tools →
+        </a>-->
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <style>
+        /* Hamburger menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: currentColor;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        /* Mobile-only link hidden on desktop */
+        .mobile-explore {
+            display: none;
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .header .nav {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .desktop-explore {
+                display: none;
+            }
+
+            .header .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 20px;
+                background: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .header .links.active {
+                display: flex;
+            }
+
+            .header .links a {
+                display: block;
+                padding: 14px 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .links a:last-child {
+                border-bottom: none;
+            }
+
+            .header .links .mobile-explore {
+                display: block;
+                background: none;
+                border: none;
+                border-radius: 0;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                text-decoration: none;
+            }
+
+            /* Hamburger animation */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            function initializeMobileMenu() {
+                const toggle = document.getElementById('menuToggle');
+                const nav = document.getElementById('mainNav');
+
+                if (!toggle || !nav || toggle.dataset.initialized === 'true') {
+                    return;
+                }
+
+                toggle.dataset.initialized = 'true';
+
+                toggle.addEventListener('click', function () {
+                    const isOpen = nav.classList.toggle('active');
+
+                    toggle.classList.toggle('active', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                    );
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Open navigation menu');
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeMobileMenu);
+            } else {
+                initializeMobileMenu();
+            }
+        })();
+    </script>
+    <main>
+        <section class="pagehero">
+            <div class="container legal">
+                <div class="crumb"><a href="../index.html">Home</a> / Guides</div><span class="kicker">Project
+                    guide</span>
+                <h1>How Much Extra Tile Should You Buy?</h1>
+                <p>A waste allowance covers cuts, breakage, defects, pattern matching, and future repairs. Ten percent
+                    is a common starting point, but some layouts need more.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="ad">ADVERTISEMENT PLACEHOLDER</div>
+        </div>
+        <section class="section" style="padding-top:20px">
+            <div class="container legal">
+                <div class="card legal">
+                    <h2>Typical waste ranges</h2>
+                    <p>Simple straight layouts often work with about 10% extra. Diagonal or herringbone layouts,
+                        irregular rooms, and fragile materials may need around 15% or more.</p>
+                    <p>Waste is not a flaw in your estimate; it's a normal part of tiling. Every cut tile leaves a
+                        remainder, and the remainder is rarely usable. The more cuts a layout requires, the more
+                        material you lose, which is why the shape of the room and the pattern you choose matter as
+                        much as the square footage. A plain grid layout in a rectangular room produces mostly
+                        full tiles along the walls and a modest number of offcuts, so 10% extra is usually
+                        sufficient. Introduce a diagonal pattern and every edge becomes a cut, often at an angle
+                        that makes the offcut useless for anything else. Herringbone and other complex patterns go
+                        further still, because they generate frequent small cuts and leave less room for error at
+                        the starting point.</p>
+                    <p>Room geometry drives waste as much as pattern does. A simple rectangle with four straight
+                        walls is forgiving. A room with alcoves, angled walls, doorways set at odd positions, or a
+                        toilet and vanity crowded into a small floor can force cuts in the middle of the field
+                        rather than only at the perimeter. Multiple rooms tiled from the same material often
+                        accumulate waste separately, so it's safer to calculate each room on its own and add the
+                        results rather than measuring combined square footage and applying a single allowance. If
+                        you plan to tile a shower niche, a window reveal, or a step, those small areas are worth
+                        counting explicitly even though they add little area, because they tend to consume a
+                        disproportionate number of cuts.</p>
+                    <p>Material choice matters too. Large-format tiles can be fragile, and a single cracked piece
+                        during cutting or handling can waste far more area than a broken small tile. Natural stone
+                        often varies from box to box in tone and veining, which makes blending boxes important and
+                        can increase the practical amount you need. Porcelain and ceramic are more uniform, but
+                        some lines have slight shade variation by production run, which is another reason to buy
+                        enough in one order rather than topping up later. Mosaic sheets present their own challenge,
+                        since cutting through the mesh often sacrifices a partial column of tiles.</p>
+                    <p>A useful rule of thumb is to set the waste allowance according to the difficulty of the job,
+                        not the size of it. Straightforward, straight-laid floors and simple wall fields can sit at
+                        roughly 10%. Diagonal layouts, rooms with many penetrations, and materials that chip or
+                        crack easily are better served by 15% or more. If you're tiling a complex pattern for the
+                        first time, err toward the higher figure — the cost of an extra box is small compared with
+                        the cost of stopping mid-job to source more tile, especially if the batch has sold out.</p>
+                    <h2>Keep replacement tile</h2>
+                    <p>Saving a few spare pieces can make future repairs easier if the exact tile is discontinued.</p>
+                    <p>Tile lines are discontinued regularly, and even a current line can change shade between
+                        production batches. A repair a year or two down the road may be impossible to match if you
+                        have nothing left over. Keeping a small reserve from the same purchase protects you against
+                        cracked tiles, plumbing repairs that require lifting a section of floor, and future
+                        renovations where matching the existing finish matters.</p>
+                    <p>Store the spare tiles flat, in a dry place, ideally in the original box so the shade and
+                        caliber codes stay with them. It's worth writing the room and purchase date on the box.
+                        Keep enough to cover a meaningful repair — a handful of pieces for a small bathroom, more
+                        for a large floor — but you don't need to warehouse an entire spare box for every project.
+                        A reasonable approach is to retain whatever remains after the job is complete, provided it's
+                        more than a couple of pieces. Those leftovers also serve as a useful reference if you ever
+                        need to match grout, trim, or a transition strip, and they give you something to test
+                        cleaning products on before applying them to the installed floor.</p>
+                    <p>As always, treat the calculator result as a planning estimate. Check the coverage printed on
+                        the tile packaging, confirm the pattern and layout you intend to use, and verify any local
+                        requirements before ordering. If your calculated figure and the product information
+                        disagree, trust the product information and your supplier.</p>
+                    <p><a class="go" href="../calculators/tile-calculator.html">Open the Tile Calculator →</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="../index.html"><!--<span class="logo">⌂</span>-->SkyBuild Tools</a>
+                    <p>Fast, practical calculators for real home projects. Clear estimates, useful formulas, and no
+                        account required.</p>
+                </div>
+                <div class="fcol">
+                    <h4>Calculators</h4><a href="../calculators/paint-calculator.html">Paint</a><a
+                        href="../calculators/tile-calculator.html">Tile</a><a
+                        href="../calculators/concrete-calculator.html">Concrete</a><a
+                        href="../calculators/roofing-calculator.html">Roofing</a>
+                </div>
+                <div class="fcol">
+                    <h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a
+                        href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+                </div>
+                <div class="fcol">
+                    <h4>Resources</h4><a href="../index.html#guides">Project guides</a><a
+                        href="../sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+            <div class="footbottom"><span>© 2026 SkyBuild Tools. All rights reserved.</span><span>Estimates are for
+                    planning purposes only.</span></div>
+        </div>
+    </footer>
+    <script src="../assets/app.js"></script>
+</body>
+
+</html>
